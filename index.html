@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect Pro - Gestão Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONTAINER DE AUTENTICAÇÃO -->
+    <div id="auth-container" class="view-active">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>EduConnect <span>Pro</span></h1>
+                <div class="auth-tabs">
+                    <button onclick="app.toggleAuthMode('login')" id="tab-login" class="active">Login</button>
+                    <button onclick="app.toggleAuthMode('register')" id="tab-register">Cadastro</button>
+                </div>
+            </div>
+
+            <!-- Formulário Login -->
+            <form id="login-form" class="auth-form" onsubmit="app.handleLogin(event)">
+                <input type="email" id="login-email" placeholder="E-mail" required>
+                <input type="password" id="login-password" placeholder="Senha" required>
+                <button type="submit" class="btn-main">Entrar no Sistema</button>
+            </form>
+
+            <!-- Formulário Registro -->
+            <form id="register-form" class="auth-form hidden" onsubmit="app.handleRegister(event)">
+                <input type="text" id="reg-name" placeholder="Nome Completo" required>
+                <input type="email" id="reg-email" placeholder="E-mail" required>
+                <input type="password" id="reg-password" placeholder="Senha (mín. 6 chars)" minlength="6" required>
+                
+                <select id="reg-role" onchange="app.updateRegisterFields()" required>
+                    <option value="">Selecione seu Perfil</option>
+                    <option value="student">Aluno</option>
+                    <option value="teacher">Professor</option>
+                    <option value="coord">Coordenação</option>
+                </select>
+
+                <div id="extra-fields">
+                    <!-- Campos dinâmicos via JS -->
+                </div>
+
+                <button type="submit" class="btn-main">Criar Conta</button>
+            </form>
+            <p id="auth-msg" class="msg"></p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PRINCIPAL -->
+    <div id="main-app" class="hidden">
+        <aside class="sidebar">
+            <div class="side-logo">EduConnect</div>
+            <nav id="side-menu">
+                <!-- Conteúdo dinâmico conforme cargo -->
+            </nav>
+            <div class="side-footer">
+                <button onclick="app.logout()" class="btn-logout">Sair do Sistema</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <h2 id="view-title">Dashboard</h2>
+                </div>
+                <div class="user-profile">
+                    <div class="user-text">
+                        <strong id="user-display-name">Nome</strong>
+                        <span id="user-display-role">Cargo</span>
+                    </div>
+                    <div class="avatar" id="user-avatar">?</div>
+                </div>
+            </header>
+
+            <section id="announcements-section" class="highlights">
+                <!-- Anúncios da coordenação aparecem aqui -->
+            </section>
+
+            <section class="main-display">
+                <div class="display-header">
+                    <h3 id="current-context">Geral</h3>
+                    <div id="action-bar">
+                        <!-- Botões de ação (Novo Trabalho/Anúncio) -->
+                    </div>
+                </div>
+
+                <div id="tab-container" class="tabs-row hidden">
+                    <button class="tab-btn active" onclick="app.setSubView('trabalho')">Trabalhos</button>
+                    <button class="tab-btn" onclick="app.setSubView('prova')">Provas</button>
+                </div>
+
+                <div id="cards-grid" class="grid">
+                    <!-- Cards de conteúdo -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL PARA CRIAÇÃO DE CONTEÚDO -->
+    <div id="modal-editor" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-type-title">Nova Publicação</h2>
+            <form id="editor-form" onsubmit="app.saveContent(event)">
+                <input type="hidden" id="edit-id">
+                <div class="form-grid">
+                    <input type="text" id="post-title" placeholder="Título" required>
+                    
+                    <div class="teacher-only group-row">
+                        <select id="post-subject"></select>
+                        <select id="post-type">
+                            <option value="trabalho">Trabalho</option>
+                            <option value="prova">Prova</option>
+                        </select>
+                    </div>
+
+                    <div class="group-row">
+                        <input type="date" id="post-date" required>
+                        <div id="target-selection">
+                            <!-- Checkboxes de turmas -->
+                        </div>
+                    </div>
+
+                    <input type="text" id="post-topics" placeholder="Conteúdo abordado (ex: Frações)">
+                    <textarea id="post-desc" placeholder="Descrição/Mensagem" rows="3" required></textarea>
+                    <textarea id="post-guide" placeholder="Orientações Extras" rows="2"></textarea>
+                    
+                    <div class="file-area">
+                        <label>Anexar Imagem:</label>
+                        <input type="file" id="post-img" accept="image/*">
+                    </div>
+                </div>
+                <div class="modal-btns">
+                    <button type="button" class="btn-sec" onclick="app.closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-main">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
